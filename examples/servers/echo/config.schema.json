@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Echo MCP Server Configuration",
+  "description": "Configuration schema for the Echo MCP Server",
+  "type": "object",
+  "properties": {
+    "HOST": {
+      "type": "string",
+      "description": "Host address to bind the server",
+      "default": "0.0.0.0",
+      "examples": ["0.0.0.0", "localhost", "127.0.0.1"]
+    },
+    "PORT": {
+      "type": "integer",
+      "description": "Port number for the server",
+      "minimum": 1024,
+      "maximum": 65535,
+      "default": 8080,
+      "examples": [8080, 8081, 9000]
+    },
+    "LOG_LEVEL": {
+      "type": "string",
+      "description": "Logging level",
+      "enum": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"],
+      "default": "INFO"
+    },
+    "MCP_SERVER_NAME": {
+      "type": "string",
+      "description": "Name identifier for this MCP server",
+      "default": "echo",
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "MCP_VERSION": {
+      "type": "string",
+      "description": "MCP protocol version",
+      "default": "1.0.0",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "HOST": "0.0.0.0",
+      "PORT": 8080,
+      "LOG_LEVEL": "INFO",
+      "MCP_SERVER_NAME": "echo",
+      "MCP_VERSION": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "mcp-gateway": {
+      "command": "python",
+      "args": ["-m", "mcp_toolkit.cli", "gateway"],
+      "env": {
+        "MCP_GATEWAY_HOST": "localhost",
+        "MCP_GATEWAY_PORT": "8000",
+        "LOG_LEVEL": "INFO"
+      }
+    }
+  }
+}
