@@ -34,12 +34,15 @@ class DockerManager:
                     existing.remove()
             
             # Create and start container
+            # Convert cpus string to nano_cpus (1 CPU = 1e9 nano_cpus)
+            nano_cpus = int(float(cpus) * 1e9)
+            
             container = self.client.containers.run(
                 image=image,
                 name=f"mcp-{server_name}",
-                ports={f'{port}/tcp': port},
+                ports={'8080/tcp': port},  # Map container port 8080 to host port
                 mem_limit=memory,
-                cpus=cpus,
+                nano_cpus=nano_cpus,
                 environment=environment or {},
                 network_mode='bridge',
                 restart_policy={"Name": "unless-stopped"},
