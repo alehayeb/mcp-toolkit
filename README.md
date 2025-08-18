@@ -1,4 +1,5 @@
-# MCP ToolKit
+## Automated Code Agent Workflow Test / Not intended to represent a complete functional repo (but it would be pretty cool if it did ദ്ദി・ᴗ・)✧ )
+# MCP ToolKit 
 
 **Production-Ready** Python CLI toolkit for managing containerized Model Context Protocol (MCP) servers. This system enables Large Language Models (LLMs) to securely interact with external tools and services through a scalable, containerized infrastructure.
 
